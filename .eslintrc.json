@@ -1,0 +1,82 @@
+{
+  "extends": [
+    "next/core-web-vitals",
+    "plugin:@typescript-eslint/recommended",
+    "plugin:@typescript-eslint/recommended-requiring-type-checking",
+    "prettier"
+  ],
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "project": "./tsconfig.json"
+  },
+  "plugins": ["@typescript-eslint", "import"],
+  "rules": {
+    /* TypeScript strictness */
+    "@typescript-eslint/no-explicit-any": "error",
+    "@typescript-eslint/no-unused-vars": ["error", { "argsIgnorePattern": "^_" }],
+    "@typescript-eslint/explicit-function-return-type": "warn",
+    "@typescript-eslint/consistent-type-imports": ["error", { "prefer": "type-imports" }],
+
+    /* Clean Architecture import boundaries */
+    "import/no-restricted-paths": [
+      "error",
+      {
+        "zones": [
+          {
+            "target": "./src/domain",
+            "from": "./src/application",
+            "message": "[CA] domain must NOT import from application"
+          },
+          {
+            "target": "./src/domain",
+            "from": "./src/infrastructure",
+            "message": "[CA] domain must NOT import from infrastructure"
+          },
+          {
+            "target": "./src/domain",
+            "from": "./src/interfaces",
+            "message": "[CA] domain must NOT import from interfaces"
+          },
+          {
+            "target": "./src/application",
+            "from": "./src/infrastructure",
+            "message": "[CA] application must NOT import from infrastructure"
+          },
+          {
+            "target": "./src/application",
+            "from": "./src/interfaces",
+            "message": "[CA] application must NOT import from interfaces"
+          },
+          {
+            "target": "./src/interfaces",
+            "from": "./src/infrastructure",
+            "message": "[CA] interfaces must NOT import from infrastructure"
+          },
+          {
+            "target": "./src/interfaces",
+            "from": "./src/domain",
+            "message": "[CA] interfaces must NOT import domain directly — use DTOs from application"
+          }
+        ]
+      }
+    ],
+
+    /* General best practices */
+    "no-console": ["warn", { "allow": ["warn", "error"] }],
+    "import/order": [
+      "warn",
+      {
+        "groups": ["builtin", "external", "internal", "parent", "sibling", "index"],
+        "newlines-between": "always"
+      }
+    ]
+  },
+  "ignorePatterns": [
+    "node_modules/",
+    ".next/",
+    "out/",
+    "coverage/",
+    "jest.config.ts",
+    "next.config.ts"
+  ]
+}
