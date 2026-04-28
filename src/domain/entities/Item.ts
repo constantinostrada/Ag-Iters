@@ -17,6 +17,7 @@ export interface ItemProps {
   name: string;
   description: string;
   status: ItemStatus;
+  stock: number;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -26,6 +27,7 @@ export class Item {
   private _name: string;
   private _description: string;
   private _status: ItemStatus;
+  private _stock: number;
   private readonly _createdAt: Date;
   private _updatedAt: Date;
 
@@ -34,6 +36,7 @@ export class Item {
     this._name = props.name;
     this._description = props.description;
     this._status = props.status;
+    this._stock = props.stock;
     this._createdAt = props.createdAt;
     this._updatedAt = props.updatedAt;
   }
@@ -45,8 +48,11 @@ export class Item {
     name: string;
     description?: string;
     status?: ItemStatus;
+    stock?: number;
   }): Item {
     Item.guardName(props.name);
+    const initialStock = props.stock ?? 0;
+    Item.guardStock(initialStock);
 
     const now = new Date();
     return new Item({
@@ -54,6 +60,7 @@ export class Item {
       name: props.name.trim(),
       description: props.description?.trim() ?? "",
       status: props.status ?? ItemStatus.Pending,
+      stock: initialStock,
       createdAt: now,
       updatedAt: now,
     });
@@ -98,6 +105,24 @@ export class Item {
     this._updatedAt = new Date();
   }
 
+  /**
+   * Adjusts stock by a signed delta. Positive values add, negative subtract.
+   * Throws DomainException if the resulting stock would fall below zero.
+   */
+  adjustStock(delta: number): void {
+    if (!Number.isInteger(delta)) {
+      throw new DomainException("Stock delta must be an integer.");
+    }
+    const next = this._stock + delta;
+    if (next < 0) {
+      throw new DomainException(
+        `Cannot reduce stock below zero (current: ${this._stock}, delta: ${delta}).`,
+      );
+    }
+    this._stock = next;
+    this._updatedAt = new Date();
+  }
+
   // ─── Getters ─────────────────────────────────────────────────────────────
 
   get id(): ItemId {
@@ -116,6 +141,10 @@ export class Item {
     return this._status;
   }
 
+  get stock(): number {
+    return this._stock;
+  }
+
   get createdAt(): Date {
     return this._createdAt;
   }
@@ -132,6 +161,15 @@ export class Item {
     }
     if (name.trim().length > 200) {
       throw new DomainException("Item name cannot exceed 200 characters.");
+    }
+  }
+
+  private static guardStock(stock: number): void {
+    if (!Number.isInteger(stock)) {
+      throw new DomainException("Stock must be an integer.");
+    }
+    if (stock < 0) {
+      throw new DomainException("Stock cannot be negative.");
     }
   }
 }

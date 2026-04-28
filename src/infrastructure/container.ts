@@ -20,6 +20,7 @@ import { GetItemUseCase } from "@/application/use-cases/GetItemUseCase";
 import { ListItemsUseCase } from "@/application/use-cases/ListItemsUseCase";
 import { UpdateItemUseCase } from "@/application/use-cases/UpdateItemUseCase";
 import { DeleteItemUseCase } from "@/application/use-cases/DeleteItemUseCase";
+import { AdjustStockUseCase } from "@/application/use-cases/AdjustStockUseCase";
 
 // ─── Singletons ──────────────────────────────────────────────────────────────
 // Repositories are module-level singletons so state is shared across
@@ -48,4 +49,8 @@ export function makeUpdateItemUseCase(): UpdateItemUseCase {
 
 export function makeDeleteItemUseCase(): DeleteItemUseCase {
   return new DeleteItemUseCase(itemRepository);
+}
+
+export function makeAdjustStockUseCase(): AdjustStockUseCase {
+  return new AdjustStockUseCase(itemRepository);
 }

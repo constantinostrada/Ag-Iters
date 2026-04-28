@@ -1,0 +1,127 @@
+/* ─── ItemsList styles ──────────────────────────────────────────────────── */
+
+.tableWrapper {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.925rem;
+}
+
+.table thead th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.table tbody td {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.table tbody tr:first-child td {
+  border-top: none;
+}
+
+.stockCol,
+.actionsCol {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.stockCell {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: right;
+  padding-right: 1.25rem;
+}
+
+.actionsCell {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.name {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.status {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.05em;
+}
+
+.btn {
+  min-width: 2.5rem;
+  padding: 0.35rem 0.65rem;
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.12s ease,
+    color 0.12s ease,
+    background-color 0.12s ease;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Row highlighted when stock hits zero. */
+.rowZero td {
+  background-color: rgba(239, 68, 68, 0.12); /* red-500 @ 12% */
+  color: #fca5a5; /* red-300 */
+}
+
+.rowZero .name {
+  color: #fecaca; /* red-200 */
+}
+
+.rowZero .status {
+  color: #fca5a5;
+}
+
+.rowZero .stockCell {
+  color: #f87171; /* red-400 */
+}
+
+.rowError {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: #fca5a5;
+}
+
+.muted {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.error {
+  color: #fca5a5;
+  font-size: 0.9rem;
+}

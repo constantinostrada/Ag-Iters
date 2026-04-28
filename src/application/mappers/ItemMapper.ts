@@ -17,6 +17,7 @@ export class ItemMapper {
       name: item.name,
       description: item.description,
       status: item.status,
+      stock: item.stock,
       createdAt: item.createdAt.toISOString(),
       updatedAt: item.updatedAt.toISOString(),
     };
