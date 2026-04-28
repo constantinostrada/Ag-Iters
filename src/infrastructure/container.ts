@@ -13,6 +13,7 @@
  */
 
 import { InMemoryItemRepository } from "./repositories/InMemoryItemRepository";
+import { InMemoryProductRepository } from "./repositories/InMemoryProductRepository";
 import { UuidGenerator } from "./id/UuidGenerator";
 
 import { CreateItemUseCase } from "@/application/use-cases/CreateItemUseCase";
@@ -20,12 +21,15 @@ import { GetItemUseCase } from "@/application/use-cases/GetItemUseCase";
 import { ListItemsUseCase } from "@/application/use-cases/ListItemsUseCase";
 import { UpdateItemUseCase } from "@/application/use-cases/UpdateItemUseCase";
 import { DeleteItemUseCase } from "@/application/use-cases/DeleteItemUseCase";
+import { CreateProductUseCase } from "@/application/use-cases/CreateProductUseCase";
+import { ListProductsUseCase } from "@/application/use-cases/ListProductsUseCase";
 
 // ─── Singletons ──────────────────────────────────────────────────────────────
 // Repositories are module-level singletons so state is shared across
 // requests in the same process (suitable for in-memory dev usage).
 
 const itemRepository = new InMemoryItemRepository();
+const productRepository = new InMemoryProductRepository();
 const idGenerator = new UuidGenerator();
 
 // ─── Use-case factories ───────────────────────────────────────────────────────
@@ -48,4 +52,12 @@ export function makeUpdateItemUseCase(): UpdateItemUseCase {
 
 export function makeDeleteItemUseCase(): DeleteItemUseCase {
   return new DeleteItemUseCase(itemRepository);
+}
+
+export function makeCreateProductUseCase(): CreateProductUseCase {
+  return new CreateProductUseCase(productRepository, idGenerator);
+}
+
+export function makeListProductsUseCase(): ListProductsUseCase {
+  return new ListProductsUseCase(productRepository);
 }
