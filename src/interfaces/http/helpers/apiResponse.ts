@@ -10,6 +10,7 @@ import {
   ApplicationException,
   NotFoundException,
   ConflictException,
+  BadRequestException,
 } from "@/application/exceptions/ApplicationException";
 
 export function okResponse<T>(data: T, status = 200): NextResponse {
@@ -30,6 +31,9 @@ export function handleError(error: unknown): NextResponse {
   }
   if (error instanceof ConflictException) {
     return errorResponse(error.message, 409);
+  }
+  if (error instanceof BadRequestException) {
+    return errorResponse(error.message, 400);
   }
   if (error instanceof ApplicationException) {
     return errorResponse(error.message, 400);

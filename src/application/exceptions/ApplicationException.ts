@@ -32,3 +32,10 @@ export class ConflictException extends ApplicationException {
     this.name = "ConflictException";
   }
 }
+
+export class BadRequestException extends ApplicationException {
+  constructor(message: string, code = "BAD_REQUEST") {
+    super(message, code);
+    this.name = "BadRequestException";
+  }
+}
