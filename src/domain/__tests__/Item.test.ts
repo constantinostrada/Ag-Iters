@@ -72,6 +72,66 @@ describe("Item entity", () => {
     });
   });
 
+  describe("stock", () => {
+    it("defaults to 0", () => {
+      const item = Item.create({ id: makeId(), name: "Item" });
+      expect(item.stock).toBe(0);
+    });
+
+    it("accepts an initial stock value", () => {
+      const item = Item.create({ id: makeId(), name: "Item", stock: 5 });
+      expect(item.stock).toBe(5);
+    });
+
+    it("rejects a negative initial stock", () => {
+      expect(() => Item.create({ id: makeId(), name: "Item", stock: -1 })).toThrow(
+        DomainException,
+      );
+    });
+
+    it("rejects a non-integer initial stock", () => {
+      expect(() => Item.create({ id: makeId(), name: "Item", stock: 1.5 })).toThrow(
+        DomainException,
+      );
+    });
+
+    it("adjustStock(+1) increments", () => {
+      const item = Item.create({ id: makeId(), name: "Item", stock: 2 });
+      item.adjustStock(1);
+      expect(item.stock).toBe(3);
+    });
+
+    it("adjustStock(-1) decrements", () => {
+      const item = Item.create({ id: makeId(), name: "Item", stock: 2 });
+      item.adjustStock(-1);
+      expect(item.stock).toBe(1);
+    });
+
+    it("can decrement to exactly 0", () => {
+      const item = Item.create({ id: makeId(), name: "Item", stock: 1 });
+      item.adjustStock(-1);
+      expect(item.stock).toBe(0);
+    });
+
+    it("throws when decrementing below zero", () => {
+      const item = Item.create({ id: makeId(), name: "Item", stock: 0 });
+      expect(() => item.adjustStock(-1)).toThrow(DomainException);
+    });
+
+    it("throws when delta is not an integer", () => {
+      const item = Item.create({ id: makeId(), name: "Item", stock: 5 });
+      expect(() => item.adjustStock(1.5)).toThrow(DomainException);
+    });
+
+    it("updates updatedAt after a successful adjustment", async () => {
+      const item = Item.create({ id: makeId(), name: "Item", stock: 1 });
+      const before = item.updatedAt;
+      await new Promise((r) => setTimeout(r, 5));
+      item.adjustStock(1);
+      expect(item.updatedAt.getTime()).toBeGreaterThan(before.getTime());
+    });
+  });
+
   describe("rename()", () => {
     it("updates the name and bumps updatedAt", async () => {
       const item = Item.create({ id: makeId(), name: "Old" });

@@ -13,6 +13,7 @@ export interface ItemDto {
   name: string;
   description: string;
   status: string;
+  stock: number;
   createdAt: string; // ISO-8601
   updatedAt: string; // ISO-8601
 }
